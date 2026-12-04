@@ -1,9 +1,10 @@
 ﻿@page "/"
 
 @using DataOperationInWebAPI.Data
+@inject NavigationManager NavigationManager
 
 <SfGrid TValue="Order" AllowFiltering="true" AllowSorting="true" AllowPaging="true">
-    <SfDataManager Url="api/Default" Adaptor="Adaptors.WebApiAdaptor"></SfDataManager>
+    <SfDataManager Url="@($"{NavigationManager.BaseUri}api/Default")" Adaptor="Adaptors.WebApiAdaptor"></SfDataManager>
     <GridColumns>
         <GridColumn Field="EmployeeID" HeaderText="ID" TextAlign="TextAlign.Right" Width="120"></GridColumn>
         <GridColumn Field="OrderID" HeaderText="Order ID" IsPrimaryKey="true" TextAlign="TextAlign.Right" Width="120"></GridColumn>

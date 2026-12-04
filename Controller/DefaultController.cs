@@ -56,13 +56,14 @@ namespace DataOperationInWebAPI.Controller
                 }
                 int countFiltered = dataSource.Count();
                 dataSource = dataSource.Skip(skip).Take(top);
-                if (queryString.Keys.Contains("$inlinecount"))
-                    return new { Items = dataSource, Count = countFiltered };
+                if (queryString.ContainsKey("$inlinecount") || queryString.ContainsKey("$count"))
+                    return new { Items = dataSource.ToList(), Count = countFiltered };
                 else
-                    return dataSource;
+                    return dataSource.ToList();
             }
             catch (Exception ex)
             {
+                Console.Error.WriteLine(ex);
                 return null;
             }
         }       
