@@ -16,7 +16,7 @@ namespace DataOperationInWebAPI.Data
             if (!optionsBuilder.IsConfigured)
             {
                 var dbPath = Path.Combine(Directory.GetCurrentDirectory(), "App_Data", "NORTHWND.MDF");
-                optionsBuilder.UseSqlServer($@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename={dbPath};Integrated Security=True");
+                optionsBuilder.UseSqlServer($@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename={dbPath};Integrated Security=True;Encrypt=False;TrustServerCertificate=True");
             }
         }
     }
