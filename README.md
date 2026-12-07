@@ -14,6 +14,7 @@ This sample demonstrates how to perform data operations in a Web API service and
 - Reduces client-side processing by moving DataGrid operations to the server.
 - Demonstrates integration between Syncfusion Blazor DataGrid and ASP.NET Core Web API services.
 - Uses a Northwind database (`NORTHWIND.MDF`) as the sample data source.
+- Attaches the database from `App_Data` automatically through the `|DataDirectory|` connection string, so no path edit is needed (requires SQL Server LocalDB on Windows).
 - Provides a reference architecture for enterprise applications that require server-driven data operations.
 - Illustrates database-backed DataGrid implementations using Entity Framework Core and SQL Server.
 
@@ -29,7 +30,6 @@ This sample demonstrates how to perform data operations in a Web API service and
 1. Clone or download the repository.
 2. Open the solution file located in the repository root.
 3. Restore all NuGet packages.
-4. Update the path of `NORTHWIND.MDF` in `Data/OrderContext.cs` based on your local environment.
 5. Set the `DataOperationInWebAPI` project as the startup project if required.
 6. Build the solution.
 7. Run the application using `Ctrl+F5`.
@@ -44,7 +44,6 @@ dotnet restore
 dotnet run
 ```
 
-3. Update the `NORTHWIND.MDF` path in `Data/OrderContext.cs` before running the application.
 4. Open the local URL displayed in the terminal after the application starts.
 
 ## Project Structure
