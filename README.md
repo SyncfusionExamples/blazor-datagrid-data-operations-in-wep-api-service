@@ -14,22 +14,22 @@ This sample demonstrates how to perform data operations in a Web API service and
 - Reduces client-side processing by moving DataGrid operations to the server.
 - Demonstrates integration between Syncfusion Blazor DataGrid and ASP.NET Core Web API services.
 - Uses a Northwind database (`NORTHWIND.MDF`) as the sample data source.
+- Attaches the database from `App_Data` automatically through the `|DataDirectory|` connection string, so no path edit is needed (requires SQL Server LocalDB on Windows).
 - Provides a reference architecture for enterprise applications that require server-driven data operations.
 - Illustrates database-backed DataGrid implementations using Entity Framework Core and SQL Server.
 
 ## Prerequisites
 
 - Visual Studio 2022 or Visual Studio Code
-- .NET SDK compatible with the project's target framework
+- .NET SDK 10.0 or later
 
 ## How to Run the Project
 
 **Visual Studio 2022**
 
 1. Clone or download the repository.
-2. Open the solution file located in the `DataOperationInWebAPI` project folder.
+2. Open the solution file located in the repository root.
 3. Restore all NuGet packages.
-4. Update the path of `NORTHWIND.MDF` in `DataOperationInWebAPI/Data/OrderContext.cs` based on your local environment.
 5. Set the `DataOperationInWebAPI` project as the startup project if required.
 6. Build the solution.
 7. Run the application using `Ctrl+F5`.
@@ -38,22 +38,19 @@ This sample demonstrates how to perform data operations in a Web API service and
 
 1. Open the repository folder in Visual Studio Code.
 2. Open the integrated terminal.
-3. Navigate to the application directory.
 
 ```bash
-cd DataOperationInWebAPI
 dotnet restore
 dotnet run
 ```
 
-4. Update the `NORTHWIND.MDF` path in `Data/OrderContext.cs` before running the application.
-5. Open the local URL displayed in the terminal after the application starts.
+4. Open the local URL displayed in the terminal after the application starts.
 
 ## Project Structure
 
-- `DataOperationInWebAPI/Data/OrderContext.cs` — contains the Entity Framework Core database context that configures SQL Server connectivity through `UseSqlServer` and accesses the `Orders` dataset.
-- `DataOperationInWebAPI/Controllers/` — hosts the Web API endpoints responsible for processing DataGrid requests and returning processed data. 
-- `DataOperationInWebAPI/Pages/` — contains the Blazor page that renders the Syncfusion Blazor DataGrid and consumes the Web API service.
+- `Data/OrderContext.cs` — contains the Entity Framework Core database context that configures SQL Server connectivity through `UseSqlServer` and accesses the `Orders` dataset.
+- `Controllers/` — hosts the Web API endpoints responsible for processing DataGrid requests and returning processed data. 
+- `Components/Pages/` — contains the Blazor page that renders the Syncfusion Blazor DataGrid and consumes the Web API service.
 
 ## Support and Feedback
 
